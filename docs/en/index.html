@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-72b9EfBaoTzk59fHG5yDx/wq3ceb0Y5YvGxbb6t+SPo='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midbeat, tutorial</title>
+<meta name="description" content="Tutorial for the Midbeat app: heart rate with a strap and an armband, no account.">
+<link rel="canonical" href="https://gotflo.github.io/midbeat/en/">
+<link rel="alternate" hreflang="fr" href="https://gotflo.github.io/midbeat/">
+<link rel="alternate" hreflang="en" href="https://gotflo.github.io/midbeat/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gotflo.github.io/midbeat/en/">
+<meta property="og:title" content="Midbeat, tutorial">
+<meta property="og:description" content="Tutorial for the Midbeat app: heart rate with a strap and an armband, no account.">
+<meta property="og:image" content="https://gotflo.github.io/midbeat/images/affiches/affiche_en.webp">
+<link rel="icon" href="../images/logo.png">
+<style>
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(../polices/poppins-400.woff) format("woff"); }
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(../polices/poppins-500.woff) format("woff"); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(../polices/poppins-600.woff) format("woff"); }
+
+:root {
+  color-scheme: light;
+  --papier: #f6f5fc;
+  --carte: #ffffff;
+  --encre: #17112b;
+  --encre-douce: #5a5470;
+  --filet: #e3def1;
+  --marque: #7c3aed;
+  --marque-texte: #6424cf;
+  --marque-pale: #efe8fe;
+  --second: #06b6d4;
+  --second-texte: #0b6b80;
+  --nuit: #17112b;
+  --courbe: cubic-bezier(.22, 1, .36, 1);
+  --ombre: 0 24px 60px -28px rgb(60 30 130 / .35);
+  --nav: 86px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 20px); -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 17px/1.6 Poppins, system-ui, sans-serif;
+  color: var(--encre);
+  background: var(--papier);
+  overflow-wrap: break-word;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--marque-texte); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--marque); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); }
+h3 { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.75rem); }
+.large { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.saut { position: fixed; left: 16px; top: -80px; z-index: 9; padding: 12px 20px; background: var(--carte); border-radius: 12px; }
+.saut:focus { top: 12px; }
+
+.nav { position: sticky; top: 0; z-index: 5; padding: 10px 0; }
+.nav > div {
+  display: flex; align-items: center; gap: 6px 22px; min-height: 48px;
+  padding: 6px 8px 6px 14px; border-radius: 999px;
+  background: rgb(255 255 255 / .94); border: 1px solid var(--filet);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.nav img { width: 32px; height: 32px; border-radius: 9px; }
+.nav strong { font-weight: 600; margin-right: auto; }
+.nav a { color: var(--encre); text-decoration: none; font-size: .94rem; font-weight: 500; padding: 10px 4px; }
+.nav a:hover { color: var(--marque-texte); text-decoration: underline; }
+.nav .marque { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.nav .langue { padding: 9px 18px; border-radius: 999px; background: var(--marque-pale); color: var(--marque-texte); }
+
+.tete { position: relative; overflow: clip; margin-top: calc(-1 * var(--nav)); padding-top: var(--nav); }
+.halos { position: absolute; inset: 0; z-index: -1; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.halos::before, .halos::after {
+  content: ""; position: absolute; width: 62vw; height: 62vw; max-width: 900px; max-height: 900px;
+  border-radius: 50%; filter: blur(60px); animation: derive 26s ease-in-out infinite alternate;
+}
+.halos::before { left: -18vw; top: -26vw; background: #dccbff; }
+.halos::after { right: -16vw; top: -20vw; background: #c5f1f8; animation-duration: 32s; animation-direction: alternate-reverse; }
+@keyframes derive { to { transform: translate(5vw, 3vw) scale(1.08); } }
+.tete .large { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding-block: 56px 72px; }
+.tete h1 { font-size: clamp(2.3rem, 1.4rem + 4vw, 4.2rem); letter-spacing: -.035em; line-height: 1.05; }
+.tete h1 em { font-style: normal; color: var(--marque); }
+.tete p { font-size: 1.12rem; color: var(--encre-douce); max-width: 34em; margin-top: 22px; }
+.tete .note { font-size: .9rem; margin-top: 26px; }
+.sur { display: inline-block; padding: 6px 14px; margin-bottom: 20px; border-radius: 999px; background: var(--carte); border: 1px solid var(--filet); font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--marque-texte); }
+.boutons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.bouton { display: inline-flex; align-items: center; min-height: 52px; padding: 12px 28px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .35s var(--courbe), box-shadow .35s var(--courbe); }
+.plein { color: #fff; background: var(--marque); box-shadow: 0 16px 32px -14px rgb(124 58 237 / .75); }
+.verre { color: var(--encre); background: rgb(255 255 255 / .7); border: 1px solid var(--filet); }
+.bouton:hover { transform: translateY(-2px); }
+.bouton:active { transform: scale(.97); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: start; justify-content: center; }
+.duo .tel { width: 100%; }
+.duo .tel:first-child { transform: translate(7%, 0); z-index: 1; }
+.duo .tel:last-child { transform: translate(-7%, 56px); }
+
+/* Un téléphone de 440 sur 956 points, mis à l'échelle par sa largeur. */
+.tel { position: relative; container-type: inline-size; }
+.coque { position: relative; padding: 2.9cqw; border-radius: 16.5cqw; background: linear-gradient(140deg, #57525f, #23202b 30%, #1a1721 70%, #4b4654); box-shadow: var(--ombre), inset 0 0 0 .45cqw #7d778a; }
+.ecran { position: relative; aspect-ratio: 440 / 956; border-radius: 13.6cqw; overflow: hidden; background: var(--papier); }
+.ecran > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ile { position: absolute; z-index: 3; top: 1.35%; left: 50%; width: 27%; height: 3.7%; transform: translateX(-50%); border-radius: 99px; background: #000; }
+.barre { position: absolute; z-index: 2; inset: 0 0 auto; height: 6.4%; display: flex; justify-content: space-between; align-items: center; padding: .6% 8.5% 0 11.5%; font-size: 3.7cqw; font-weight: 600; color: var(--encre); transition: color .5s; }
+.barre svg { width: 17cqw; height: 3.6cqw; }
+.barre.claire { color: #fff; }
+
+.bloc { padding-block: clamp(56px, 8vw, 104px); }
+.bloc > .large > p { color: var(--encre-douce); margin-top: 14px; max-width: 44em; }
+.tableau { margin-top: 30px; border: 1px solid var(--filet); border-radius: 22px; background: var(--carte); overflow: hidden; box-shadow: var(--ombre); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 15px 12px; text-align: center; font-weight: 400; }
+thead th { font-weight: 600; font-size: .95rem; background: #faf8ff; }
+tbody th { text-align: left; font-weight: 500; }
+th:first-child { padding-left: 24px; width: 46%; }
+tbody tr { border-top: 1px solid var(--filet); }
+td.oui { font-weight: 600; color: var(--marque-texte); }
+td.non { color: var(--encre-douce); }
+.questions th, .questions td { text-align: left; }
+.questions th:first-child { width: 36%; }
+.questions td:last-child { width: 20%; color: var(--encre-douce); }
+.questions small { display: block; margin-top: 4px; font-size: .86rem; }
+.questions a { color: var(--marque-texte); }
+.tableau + p { margin-top: 20px; }
+
+.film { padding-top: 0; }
+.film .large { display: grid; grid-template-columns: 1fr minmax(0, 340px); gap: clamp(32px, 7vw, 110px); align-items: center; }
+.film p { color: var(--encre-douce); margin-top: 14px; max-width: 34em; }
+.film video { display: block; width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--filet); background: var(--nuit); box-shadow: var(--ombre); }
+
+.scene { display: grid; grid-template-columns: 1fr minmax(0, 372px); gap: clamp(40px, 7vw, 110px); align-items: start; margin-top: 12px; }
+.fixe { position: sticky; top: calc(var(--nav) + (100vh - var(--nav) - min(82vh, 800px)) / 2); grid-column: 2; grid-row: 1; }
+.fixe .tel { width: min(100%, 82vh * .47, 372px); margin-inline: auto; }
+.fixe .ecran > img { opacity: 0; transition: opacity .55s var(--courbe); }
+.fixe .ecran > img.vue { opacity: 1; }
+.recit { grid-column: 1; grid-row: 1; padding-block: 6vh 30vh; }
+.chapitre + .chapitre { margin-top: 9vh; }
+.chapitre h3 { margin-bottom: 6px; }
+.chapitre .rang { font-size: .8rem; font-weight: 600; color: var(--marque-texte); margin-bottom: 6px; }
+.etape { padding: 20px 0; transition: opacity .5s var(--courbe); }
+.js .etape { padding-block: 5vh; opacity: .68; }
+.js .etape.vue { opacity: 1; }
+.etape p { font-size: 1.1rem; max-width: 33em; }
+.savoir { font-size: .95rem; padding: 14px 18px; border-radius: 16px; background: var(--marque-pale); max-width: 36em; }
+.secours { width: min(260px, 70%); margin-top: 20px; border-radius: 26px; border: 1px solid var(--filet); }
+.js .secours { display: none; }
+
+.forces { background: var(--nuit); color: #f4f0ff; }
+.forces .large > p { color: #c5bcdf; }
+.forces a { color: #c9b4ff; }
+.force { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(36px, 5vw, 60px); }
+.force + .force { border-top: 1px solid rgb(255 255 255 / .12); }
+.force:nth-of-type(even) .vignette { order: -1; }
+.force dl { margin-top: 18px; display: grid; gap: 14px; }
+.force dt { font-size: .82rem; font-weight: 600; color: #b79bff; }
+.force dt.flow { color: #b3aac9; }
+.force dd { margin: 2px 0 0; }
+.force dd.flow { color: #c5bcdf; }
+.preuve { margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: rgb(255 255 255 / .07); font-size: .93rem; color: #ddd5f2; }
+.vignette { justify-self: center; width: min(100%, 440px); padding: 10px; border-radius: 34px; background: rgb(255 255 255 / .08); }
+.vignette img { width: 100%; height: auto; border-radius: 24px; }
+
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); }
+.deux h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+.deux p { color: var(--encre-douce); margin-top: 10px; }
+.liste { list-style: none; padding: 0; margin-top: 20px; }
+.liste li { padding: 13px 0; border-top: 1px solid var(--filet); }
+.sources { font-size: .93rem; }
+.sources ul { list-style: none; padding: 0; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.sources a { display: inline-block; padding: 6px 0; }
+.pied { padding: 30px 0 44px; border-top: 1px solid var(--filet); color: var(--encre-douce); font-size: .93rem; }
+
+.js .monte { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--courbe), transform .9s var(--courbe); }
+.js .monte.vue { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .tete .large { grid-template-columns: 1fr; padding-block: 36px 48px; }
+  .duo { width: 100%; max-width: 460px; margin-inline: auto; padding-bottom: 56px; }
+  .nav .lien { display: none; }
+  .scene { display: block; }
+  .fixe {
+    top: 0; z-index: 3; height: min(56vh, 470px); padding-top: calc(var(--nav) + 6px); overflow: hidden;
+    margin-inline: -20px; background: var(--papier);
+  }
+  /* Le téléphone s'efface en bas, et le récit passe derrière un fond plein : en
+     transparence, les deux textes se mêlaient. */
+  .fixe::after { content: ""; position: absolute; inset: auto 0 0; height: 56px; background: linear-gradient(transparent, var(--papier)); }
+  .fixe .tel { width: min(272px, 74vw); transform: translateY(calc(var(--descente, 0) * -46%)); transition: transform .7s var(--courbe); }
+  .recit { padding-block: 10px 24px; }
+  .chapitre + .chapitre { margin-top: 44px; }
+  .js .etape { padding-block: 26px; }
+  .etape p { font-size: 1.04rem; }
+  .film .large { grid-template-columns: 1fr; }
+  .film video { width: min(300px, 82vw); margin-inline: auto; }
+  .force, .deux { grid-template-columns: 1fr; }
+  .questions table, .questions tbody, .questions tr, .questions tbody th, .questions td { display: block; }
+  .questions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .questions tr { padding: 16px 20px; }
+  .questions tbody tr:first-child { border-top: 0; }
+  .questions tbody th:first-child, .questions td, .questions td:last-child { width: auto; padding: 0; }
+  .questions td { margin-top: 6px; }
+  .questions td:last-child::before { content: attr(data-nom); }
+  .force:nth-of-type(even) .vignette { order: 0; }
+  html { scroll-padding-top: min(58vh, 490px); }
+}
+@media (max-width: 520px) {
+  table { table-layout: fixed; }
+  th, td { padding: 12px 3px; font-size: .84rem; }
+  thead th { font-size: .72rem; }
+  .nav strong { white-space: nowrap; font-size: .95rem; }
+  .nav .langue { padding-inline: 14px; }
+  th:first-child { padding-left: 14px; width: 37%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .monte { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Skip to content</a>
+<header class="nav"><div class="large">
+<a class="marque" href="#contenu"><img src="../images/logo.png" width="192" height="192" alt=""><strong>Midbeat</strong></a>
+<a class="lien" href="#tour">The tour</a><a class="lien" href="#forces">Strong points</a>
+<a class="langue" href="../" hreflang="fr" lang="fr">Français</a>
+</div></header>
+<main id="contenu">
+<section class="tete"><div class="halos"></div><div class="large">
+<div><span class="sur">Tutorial</span><h1>From heartbeat <em>to movement</em></h1><p>With a strap, an armband or both: connect, train, understand, record.</p>
+<div class="boutons"><a class="bouton plein" href="https://github.com/gotflo/midbeat/releases/latest">Download for Android</a><a class="bouton verre" href="#tour">Take the tour</a></div>
+<p class="note">Images of the app. &quot;Real data&quot;: one person wore both sensors. All other data is made up.</p></div>
+<div class="duo" aria-hidden="true"><div class="tel"><div class="coque"><div class="ecran"><div class="ile"></div><div class="barre claire" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 78 17" fill="currentColor" aria-hidden="true"><rect x="0" y="11" width="3.4" height="5" rx="1"/><rect x="5" y="8" width="3.4" height="8" rx="1"/><rect x="10" y="4.5" width="3.4" height="11.5" rx="1"/><rect x="15" y="1" width="3.4" height="15" rx="1"/><path d="M33 3c3.4 0 6.5 1.300 8.800 3.600l-1.700 1.800A10 10 0 0 0 33 5.500a10 10 0 0 0-7.100 2.900l-1.700-1.800A12.400 12.400 0 0 1 33 3zm0 4.700c2 0 3.900.8 5.300 2.200l-1.800 1.800A5 5 0 0 0 33 10.200a5 5 0 0 0-3.500 1.500l-1.800-1.800A7.500 7.500 0 0 1 33 7.700zm0 4.600c.8 0 1.500.3 2 .8l-2 2.100-2-2.100c.5-.5 1.200-.8 2-.8z"/><rect x="49.500" y="2.500" width="24" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".45"/><rect x="51" y="4" width="21" height="9" rx="2.400"/><path d="M75 6.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".5"/></svg></div><img src="../images/en/13_seance.webp" width="880" height="1912" alt=""></div></div></div><div class="tel"><div class="coque"><div class="ecran"><div class="ile"></div><div class="barre" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 78 17" fill="currentColor" aria-hidden="true"><rect x="0" y="11" width="3.4" height="5" rx="1"/><rect x="5" y="8" width="3.4" height="8" rx="1"/><rect x="10" y="4.5" width="3.4" height="11.5" rx="1"/><rect x="15" y="1" width="3.4" height="15" rx="1"/><path d="M33 3c3.4 0 6.5 1.300 8.800 3.600l-1.700 1.800A10 10 0 0 0 33 5.500a10 10 0 0 0-7.100 2.900l-1.700-1.800A12.400 12.400 0 0 1 33 3zm0 4.700c2 0 3.900.8 5.300 2.200l-1.800 1.800A5 5 0 0 0 33 10.200a5 5 0 0 0-3.500 1.500l-1.800-1.800A7.500 7.500 0 0 1 33 7.700zm0 4.600c.8 0 1.500.3 2 .8l-2 2.100-2-2.100c.5-.5 1.200-.8 2-.8z"/><rect x="49.500" y="2.500" width="24" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".45"/><rect x="51" y="4" width="21" height="9" rx="2.400"/><path d="M75 6.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".5"/></svg></div><img src="../images/en/01_accueil.webp" width="880" height="1912" alt=""></div></div></div></div>
+</div></section>
+<section class="bloc"><div class="large monte"><h2>Which sensor for what?</h2><p>One is enough to train. The app adapts to what you wear. It was tried with the Polar H10 strap and the Polar Verity Sense armband. The H7, H9 and OH1 are recognised, but not tried.</p>
+<div class="tableau"><table><thead><tr><th scope="col">What you want to do</th><th scope="col">ECG strap</th><th scope="col">PPG armband</th><th scope="col">Both</th></tr></thead><tbody><tr><th scope="row">Session, zones, load and movement</th><td class="oui">Yes</td><td class="oui">Yes</td><td class="oui">Yes</td></tr><tr><th scope="row">Heart rate variability (HRV)</th><td class="oui">Yes</td><td class="non">No</td><td class="oui">Yes</td></tr><tr><th scope="row">ECG, estimated respiratory rate, chest position</th><td class="oui">Yes</td><td class="non">No</td><td class="oui">Yes</td></tr><tr><th scope="row">Raw optical signal (PPG)</th><td class="non">No</td><td class="oui">Yes</td><td class="oui">Yes</td></tr><tr><th scope="row">Backup if the strap loses its signal</th><td class="non">No</td><td class="non">No</td><td class="oui">Yes</td></tr><tr><th scope="row">Difference between the two readings</th><td class="non">No</td><td class="non">No</td><td class="oui">Yes</td></tr></tbody></table></div></div></section>
+<section class="bloc film"><div class="large monte"><div><h2>For real, with both sensors</h2><p>One person wears the strap and the armband, and uses the app. Filmed on an Android phone, no sound, in French, with some cuts and sped-up parts.</p><p>A session first: start, live reading, end, dashboard. Then the raw ECG and optical signals, in the Lab.</p></div>
+<video controls muted playsinline preload="none" width="720" height="1432" poster="../images/film/midbeat.webp" aria-label="For real, with both sensors"><source src="../images/film/midbeat.mp4" type="video/mp4"></video></div></section>
+<section id="tour"><div class="large"><h2>The tour in fourteen steps</h2>
+<div class="scene"><div class="fixe" aria-hidden="true"><div class="tel"><div class="coque"><div class="ecran"><div class="ile"></div><div class="barre" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 78 17" fill="currentColor" aria-hidden="true"><rect x="0" y="11" width="3.4" height="5" rx="1"/><rect x="5" y="8" width="3.4" height="8" rx="1"/><rect x="10" y="4.5" width="3.4" height="11.5" rx="1"/><rect x="15" y="1" width="3.4" height="15" rx="1"/><path d="M33 3c3.4 0 6.5 1.300 8.800 3.600l-1.700 1.800A10 10 0 0 0 33 5.500a10 10 0 0 0-7.100 2.900l-1.700-1.800A12.400 12.400 0 0 1 33 3zm0 4.700c2 0 3.900.8 5.300 2.200l-1.800 1.800A5 5 0 0 0 33 10.200a5 5 0 0 0-3.500 1.500l-1.800-1.800A7.500 7.500 0 0 1 33 7.700zm0 4.600c.8 0 1.500.3 2 .8l-2 2.100-2-2.100c.5-.5 1.200-.8 2-.8z"/><rect x="49.500" y="2.500" width="24" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".45"/><rect x="51" y="4" width="21" height="9" rx="2.400"/><path d="M75 6.500v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".5"/></svg></div><img class="vue" data-nom="59_premier_ecran" src="../images/en/59_premier_ecran.webp" width="880" height="1912" alt=""><img data-nom="06_ajout_capteur" src="../images/en/06_ajout_capteur.webp" width="880" height="1912" alt=""><img data-nom="02_accueil_ceinture" src="../images/en/02_accueil_ceinture.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="01_accueil" src="../images/en/01_accueil.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="42_zones" src="../images/en/42_zones.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="09_preparation" src="../images/en/09_preparation.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="12_phases" src="../images/en/12_phases.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="13_seance" src="../images/en/13_seance.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="14_seance_zones" src="../images/en/14_seance_zones.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="15_seance_pause" src="../images/en/15_seance_pause.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="16_analyse" src="../images/en/16_analyse.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="19_analyse_parcours" src="../images/en/19_analyse_parcours.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="20_analyse_qualite" src="../images/en/20_analyse_qualite.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="50_tableau" src="../images/en/50_tableau.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="51_tableau_etats" src="../images/en/51_tableau_etats.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="53_tableau_poincare" src="../images/en/53_tableau_poincare.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="55_rejeu" src="../images/en/55_rejeu.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="24_mois" src="../images/en/24_mois.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="25_charge" src="../images/en/25_charge.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="31_hrv" src="../images/en/31_hrv.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="32_hrv_resultat" src="../images/en/32_hrv_resultat.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="33_respiration" src="../images/en/33_respiration.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="34_concordance" src="../images/en/34_concordance.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="36_acquisition" src="../images/en/36_acquisition.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="37_protocole" src="../images/en/37_protocole.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="38_acquisition_directe" src="../images/en/38_acquisition_directe.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="39_acquisition_resultat" src="../images/en/39_acquisition_resultat.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="56_widget_ajout" src="../images/en/56_widget_ajout.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="57_widget" src="../images/en/57_widget.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="58_widget_sombre" src="../images/en/58_widget_sombre.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="29_importer" src="../images/en/29_importer.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="46_confidentialite" src="../images/en/46_confidentialite.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="49_sauvegarde_protegee" src="../images/en/49_sauvegarde_protegee.webp" width="880" height="1912" alt="" loading="lazy"><img data-nom="48_securite" src="../images/en/48_securite.webp" width="880" height="1912" alt="" loading="lazy"></div></div></div></div>
+<div class="recit"><section class="chapitre" id="etape-1"><p class="rang">1 of 14</p><h3>Connect your sensor</h3><div class="etape" data-nom="59_premier_ecran" data-haut="0"><p>Put the strap on with wet electrodes, or turn the armband on. Then tap &quot;Add a sensor&quot;.</p><img class="secours" src="../images/en/59_premier_ecran.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="06_ajout_capteur" data-haut="0"><p>Tap your sensor. If you wear both, add them one after the other, without leaving the screen.</p><img class="secours" src="../images/en/06_ajout_capteur.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="02_accueil_ceinture" data-haut="0"><p>After that, it connects on its own. The strap also gives the RR interval, the time between two beats.</p><img class="secours" src="../images/en/02_accueil_ceinture.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="01_accueil" data-haut="0"><p>With both, the home screen shows the two heart rates side by side.</p><img class="secours" src="../images/en/01_accueil.webp" width="880" height="1912" alt="" loading="lazy"></div></section><section class="chapitre" id="etape-2"><p class="rang">2 of 14</p><h3>Set your zones</h3><div class="etape" data-nom="42_zones" data-haut="0"><p>In Settings, open &quot;HR zones and HRmax&quot;. Keep the age-based estimate, or enter your maximum heart rate (HRmax) if you know it.</p><img class="secours" src="../images/en/42_zones.webp" width="880" height="1912" alt="" loading="lazy"></div><p class="savoir">The age-based estimate is off by about 10 bpm. A measured HRmax is better. <a href="https://doi.org/10.1016/s0735-1097(00)01054-8">Tanaka et al., 2001</a></p></section><section class="chapitre" id="etape-3"><p class="rang">3 of 14</p><h3>Prepare your session</h3><div class="etape" data-nom="09_preparation" data-haut="0"><p>On the home screen, tap &quot;Sport and goal&quot;. Pick the sport: your last goal is filled in. Add distance and voice if you like.</p><img class="secours" src="../images/en/09_preparation.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="12_phases" data-haut="0"><p>For intervals, create phases: a duration and a target zone for each. The phone vibrates at every change.</p><img class="secours" src="../images/en/12_phases.webp" width="880" height="1912" alt="" loading="lazy"></div></section><section class="chapitre" id="etape-4"><p class="rang">4 of 14</p><h3>During the effort</h3><div class="etape" data-nom="13_seance" data-haut="0" data-nuit><p>The large number is your heart rate, the arc is your zone. The bar shows what is left of the phase.</p><img class="secours" src="../images/en/13_seance.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="14_seance_zones" data-haut="0" data-nuit><p>Swipe left to see the time spent in each zone and your laps. &quot;Mark&quot; closes a lap.</p><img class="secours" src="../images/en/14_seance_zones.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="15_seance_pause" data-haut="0.35" data-nuit><p>When you pause after an effort in zone 2 or above, stay still for 60 seconds: the app measures how much your heart rate drops.</p><img class="secours" src="../images/en/15_seance_pause.webp" width="880" height="1912" alt="" loading="lazy"></div><p class="savoir">From one trial to the next, this drop varies by about 20%. A small difference means nothing. <a href="https://doi.org/10.1123/ijspp.7.3.251">Daanen et al., 2012</a></p></section><section class="chapitre" id="etape-5"><p class="rang">5 of 14</p><h3>Read your analysis</h3><div class="etape" data-nom="16_analyse" data-haut="0"><p>The first sentence sums up the session. &quot;Planned and done&quot; gives, phase by phase, the time spent in the right zone.</p><img class="secours" src="../images/en/16_analyse.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="19_analyse_parcours" data-haut="0"><p>Outdoors, you get the shape of the route, the pace and the altitude. No map is downloaded.</p><img class="secours" src="../images/en/19_analyse_parcours.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="20_analyse_qualite" data-haut="0"><p>&quot;Signal quality&quot; says where the numbers come from: sensors, losses, armband backup, excluded beats.</p><img class="secours" src="../images/en/20_analyse_qualite.webp" width="880" height="1912" alt="" loading="lazy"></div></section><section class="chapitre" id="etape-6"><p class="rang">6 of 14</p><h3>Open the dashboard</h3><div class="etape" data-nom="50_tableau" data-haut="0"><p>Under a session, tap &quot;Dashboard&quot;. The curve shows the session. Below it, the higher the step, the more intense that minute was.</p><img class="secours" src="../images/en/50_tableau.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="51_tableau_etats" data-haut="0"><p>States are found for you: HR steady, rising, falling. Tap a line to see that moment on the curves. Real data.</p><img class="secours" src="../images/en/51_tableau_etats.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="53_tableau_poincare" data-haut="0"><p>With the strap, you see your variability: RMSSD every 2 minutes, and the Poincaré plot, beat by beat. Real data.</p><img class="secours" src="../images/en/53_tableau_poincare.webp" width="880" height="1912" alt="" loading="lazy"></div><p class="savoir">Intensity follows the ACSM classes. HR is called steady when two minutes differ by less than 5 bpm. <a href="https://doi.org/10.1249/MSS.0b013e318213fefb">Garber et al., 2011</a>, <a href="https://doi.org/10.1007/s00420-020-01596-5">Stevens et al., 2021</a></p></section><section class="chapitre" id="etape-7"><p class="rang">7 of 14</p><h3>Replay the session</h3><div class="etape" data-nom="55_rejeu" data-haut="0" data-nuit><p>Tap &quot;Replay&quot;: the session plays as if live, up to 60 times faster. The side buttons jump to the next change, named with its time. Real data.</p><img class="secours" src="../images/en/55_rejeu.webp" width="880" height="1912" alt="" loading="lazy"></div></section><section class="chapitre" id="etape-8"><p class="rang">8 of 14</p><h3>Follow your weeks</h3><div class="etape" data-nom="24_mois" data-haut="0"><p>The Sessions tab reads by week, month or year. A filled day is a completed session, an outline is a planned one.</p><img class="secours" src="../images/en/24_mois.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="25_charge" data-haut="0"><p>Acute load covers 7 days. Chronic load is your weekly average over 28 days. The app shows both, without judging.</p><img class="secours" src="../images/en/25_charge.webp" width="880" height="1912" alt="" loading="lazy"></div></section><section class="chapitre" id="etape-9"><p class="rang">9 of 14</p><h3>Measure your HRV</h3><div class="etape" data-nom="31_hrv" data-haut="0"><p>With the strap on, stay still for three and a half minutes. Same time, same posture every time.</p><img class="secours" src="../images/en/31_hrv.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="32_hrv_resultat" data-haut="0"><p>A single value says almost nothing. Your 7-day mean is compared with your own range, built from the four weeks before.</p><img class="secours" src="../images/en/32_hrv_resultat.webp" width="880" height="1912" alt="" loading="lazy"></div><p class="savoir">The first 90 seconds let your heart settle. Two minutes of measurement are then enough. <a href="https://doi.org/10.1371/journal.pone.0205115">Krejčí et al., 2018</a>, <a href="https://doi.org/10.1371/journal.pone.0138921">Muñoz et al., 2015</a></p></section><section class="chapitre" id="etape-10"><p class="rang">10 of 14</p><h3>Breathe at a set pace</h3><div class="etape" data-nom="33_respiration" data-haut="0"><p>Choose a pace, then follow the circle. With the strap, the app measures how much your heart rate rises and falls with each cycle.</p><img class="secours" src="../images/en/33_respiration.webp" width="880" height="1912" alt="" loading="lazy"></div><p class="savoir">Only compare trials from the same day: the pace with the largest response often changes within a week. <a href="https://doi.org/10.1038/s41598-021-87867-8">Capdevila et al., 2021</a></p></section><section class="chapitre" id="etape-11"><p class="rang">11 of 14</p><h3>If you have both, compare them</h3><div class="etape" data-nom="34_concordance" data-haut="0"><p>In the Lab, &quot;Agreement&quot; records both sensors together. The armband delay is removed on its own, then you see their difference and the signal losses. Real data.</p><img class="secours" src="../images/en/34_concordance.webp" width="880" height="1912" alt="" loading="lazy"></div></section><section class="chapitre" id="etape-12"><p class="rang">12 of 14</p><h3>Record for a study</h3><div class="etape" data-nom="36_acquisition" data-haut="0"><p>Give the participant a code, never a name. Every signal is kept by default: ECG, PPG, acceleration, RR intervals.</p><img class="secours" src="../images/en/36_acquisition.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="37_protocole" data-haut="0"><p>A protocol is a series of steps. Markers are buttons to tap when something happens.</p><img class="secours" src="../images/en/37_protocole.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="38_acquisition_directe" data-haut="0.2"><p>While recording, each signal shows its sampling rate and the share of points received.</p><img class="secours" src="../images/en/38_acquisition_directe.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="39_acquisition_resultat" data-haut="0.1"><p>In the result, everything shares one timeline: heart rate, arm movement, estimated respiratory rate. &quot;Export&quot; gives an archive: one CSV file per signal. Real data.</p><img class="secours" src="../images/en/39_acquisition_resultat.webp" width="880" height="1912" alt="" loading="lazy"></div></section><section class="chapitre" id="etape-13"><p class="rang">13 of 14</p><h3>Add the widget</h3><div class="etape" data-nom="56_widget_ajout" data-haut="0.35"><p>On Android, in Settings, tap &quot;Add the widget&quot; and confirm: it goes on the home screen.</p><img class="secours" src="../images/en/56_widget_ajout.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="57_widget" data-haut="0.1"><p>Today&#x27;s HRV, your last session, your week and the next one, at a glance. Tap a box to open its page.</p><img class="secours" src="../images/en/57_widget.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="58_widget_sombre" data-haut="0.1" data-nuit><p>Shrink it: it adapts, down to just your sport and &quot;Start&quot;. It turns dark along with the phone.</p><img class="secours" src="../images/en/58_widget_sombre.webp" width="880" height="1912" alt="" loading="lazy"></div><p class="savoir">Anyone who sees your screen can read these figures. With the app lock on, the widget hides them.</p></section><section class="chapitre" id="etape-14"><p class="rang">14 of 14</p><h3>Keep your data</h3><div class="etape" data-nom="29_importer" data-haut="0"><p>In Settings, &quot;Import sessions&quot; brings in TCX, GPX or CSV files. The format is detected automatically.</p><img class="secours" src="../images/en/29_importer.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="46_confidentialite" data-haut="0"><p>Everything stays on the phone. Make a backup now and then: if you uninstall, everything is erased. Recordings are not in it: export them separately.</p><img class="secours" src="../images/en/46_confidentialite.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="49_sauvegarde_protegee" data-haut="0"><p>Give it a long password: it is then encrypted, and only opens with it.</p><img class="secours" src="../images/en/49_sauvegarde_protegee.webp" width="880" height="1912" alt="" loading="lazy"></div><div class="etape" data-nom="48_securite" data-haut="0"><p>Lending your phone? Lock the app with your fingerprint or the phone&#x27;s PIN.</p><img class="secours" src="../images/en/48_securite.webp" width="880" height="1912" alt="" loading="lazy"></div></section></div></div></div></section>
+<section class="bloc" id="analyses"><div class="large monte"><h2>What you can analyse</h2><p>For your own curiosity or for a study, in any field.</p>
+<div class="tableau questions"><table><thead><tr><th scope="col">Your question</th><th scope="col">What you look at</th><th scope="col">Sensor</th></tr></thead><tbody><tr><th scope="row">How intense was it, and for how long?</th><td>Intensity of each minute, time per zone, load<small><a href="https://doi.org/10.1249/MSS.0b013e318213fefb">Garber et al., 2011</a></small></td><td data-nom="Sensor: ">Strap or armband</td></tr><tr><th scope="row">When is my heart rate steady?</th><td>Steady, rising and falling states<small><a href="https://doi.org/10.1007/s00420-020-01596-5">Stevens et al., 2021</a></small></td><td data-nom="Sensor: ">Strap or armband</td></tr><tr><th scope="row">When does it rise while I stay still?</th><td>Rises without motion, 10 bpm or more above rest<small><a href="https://doi.org/10.1016/j.biopsycho.2026.109369">van de Ven et al., 2026</a></small></td><td data-nom="Sensor: ">Strap or armband</td></tr><tr><th scope="row">How does HRV vary at rest or during effort?</th><td>RMSSD, SDNN, pNN50, Poincaré plot<small><a href="https://doi.org/10.3389/fphys.2017.00301">Michael et al., 2017</a>, <a href="https://doi.org/10.1109/10.959330">Brennan et al., 2001</a></small></td><td data-nom="Sensor: ">Strap</td></tr><tr><th scope="row">How far does it drop in a minute?</th><td>Recovery at 60 seconds<small><a href="https://doi.org/10.1123/ijspp.7.3.251">Daanen et al., 2012</a></small></td><td data-nom="Sensor: ">Strap or armband</td></tr><tr><th scope="row">Do two conditions give the same response?</th><td>Study table, one row per step and participant</td><td data-nom="Sensor: ">Depends on signals</td></tr><tr><th scope="row">Does the armband agree with the ECG?</th><td>Bias, limits of agreement, delay, losses<small><a href="https://doi.org/10.1016/s0140-6736(86)90837-8">Bland and Altman, 1986</a></small></td><td data-nom="Sensor: ">Both</td></tr><tr><th scope="row">I want to use my own method.</th><td>ECG, PPG, acceleration and RR intervals, in CSV</td><td data-nom="Sensor: ">Depends on signals</td></tr></tbody></table></div><p>What the app refuses to say, for lack of sufficient evidence: stress, emotion, drowsiness, illness, a VO2max figure.</p></div></section>
+<section class="bloc forces" id="forces"><div class="large"><h2>What Polar Flow does not offer with these sensors</h2><p>Compared with Polar Flow 7.39.0 on Android, in December 2026, with a strap and an armband, without a watch.</p>
+<article class="force"><div class="monte"><h3>A session without gaps</h3><dl><div><dt class="flow">In Flow</dt><dd class="flow">One active sensor at a time.</dd></div><div><dt>Here</dt><dd>The strap leads. If it loses its signal, the armband takes over, and the analysis says so.</dd></div><div><dt>Why it is useful</dt><dd>A dry electrode or a slipping strap no longer leaves a gap in your session.</dd></div></dl><p class="preuve">Real trial on December 24, 2026: strap removed mid-session, the armband took over at once, for 32 s.</p></div><div class="vignette monte"><img src="../images/en/force_1.webp" width="800" height="656" alt="" loading="lazy"></div></article><article class="force"><div class="monte"><h3>Know whether the armband is enough for you</h3><dl><div><dt class="flow">In Flow</dt><dd class="flow">No comparison between two sensors.</dd></div><div><dt>Here</dt><dd>The armband delay is removed on its own before comparing. Mean difference, bias and limits of agreement, with the raw values alongside.</dd></div><div><dt>Why it is useful</dt><dd>The armband is more comfortable, but its accuracy depends on placement and sport. A five-minute trial answers for you.</dd></div></dl><p class="preuve">In one study, 95% of differences ranged from -5.8 to 5.7 bpm on the upper arm, and from -14.6 to 12.8 bpm on the forearm. <a href="https://doi.org/10.2196/67110">Schweizer and Gilgen-Ammann, 2025</a>, <a href="https://doi.org/10.1016/s0140-6736(86)90837-8">Bland and Altman, 1986</a>, <a href="https://doi.org/10.1136/bjsports-2020-103148">Mühlen et al., 2021</a> Image: real data.</p></div><div class="vignette monte"><img src="../images/en/force_2.webp" width="832" height="652" alt="" loading="lazy"></div></article><article class="force"><div class="monte"><h3>An HRV compared with your own, without a watch</h3><dl><div><dt class="flow">In Flow</dt><dd class="flow">No HRV with a sensor alone: it is reserved for some watches.</dd></div><div><dt>Here</dt><dd>A guided measurement, then your 7-day mean against your four previous weeks.</dd></div><div><dt>Why it is useful</dt><dd>HRV varies a lot between people and between days. Only your own baseline gives a reference point.</dd></div></dl><p class="preuve">The method comes from a published training study. At least three measurement days per week are required. <a href="https://doi.org/10.1249/mss.0000000000000910">Vesterinen et al., 2016</a>, <a href="https://doi.org/10.1123/ijspp.2013-0455">Plews et al., 2014</a></p></div><div class="vignette monte"><img src="../images/en/force_3.webp" width="832" height="872" alt="" loading="lazy"></div></article><article class="force"><div class="monte"><h3>The raw signals are yours</h3><dl><div><dt class="flow">In Flow</dt><dd class="flow">Session export through the website, without RR intervals. No ECG, no PPG.</dd></div><div><dt>Here</dt><dd>ECG at 130 Hz, PPG at 55 Hz, acceleration and RR intervals, in CSV files with a data dictionary.</dd></div><div><dt>Why it is useful</dt><dd>You can redo the analysis with your own method, check it and publish it.</dd></div></dl><p class="preuve">In a study of 10 people partly funded by the manufacturer, 99.6% of the H10&#x27;s RR intervals were correct, exercise included. <a href="https://doi.org/10.1007/s00421-019-04142-5">Gilgen-Ammann et al., 2019</a>, <a href="https://support.polar.com/en/export-training-sessions-flow">Polar, session export</a>, <a href="https://support.polar.com/us-en/rr-data-export">Polar, RR export</a></p></div><div class="vignette monte"><img src="../images/en/force_4.webp" width="800" height="486" alt="" loading="lazy"></div></article><article class="force"><div class="monte"><h3>A study protocol in your pocket</h3><dl><div><dt class="flow">In Flow</dt><dd class="flow">No research tool seen in the app.</dd></div><div><dt>Here</dt><dd>Timed steps, time-stamped markers, coded participants, a study table with one row per step.</dd></div><div><dt>Why it is useful</dt><dd>Everyone goes through the same steps, and you do not have to stitch files together afterwards.</dd></div></dl><p class="preuve">Each step also reports chest position, movement and the longest still period. <a href="https://doi.org/10.2490/prm.20260045">Kurata et al., 2026</a>, <a href="https://doi.org/10.1111/cpf.12127">Vähä-Ypyä et al., 2015</a></p></div><div class="vignette monte"><img src="../images/en/force_5.webp" width="832" height="832" alt="" loading="lazy"></div></article><article class="force"><div class="monte"><h3>A doubtful number is set aside, not dressed up</h3><dl><div><dt class="flow">In Flow</dt><dd class="flow">We saw no screen about signal quality.</dd></div><div><dt>Here</dt><dd>Losses stay visible, never filled in. The estimated respiratory rate stays silent if the chest moves. An HRV that is too noisy is refused.</dd></div><div><dt>Why it is useful</dt><dd>A bad reading that looks good misleads more than no reading at all.</dd></div></dl><p class="preuve">Above 5% excluded intervals, a caution is shown. Above 10%, the measurement is refused. <a href="https://doi.org/10.30773/pi.2020.0168">Sheridan et al., 2020</a>, <a href="https://doi.org/10.1088/0967-3334/37/4/610">Charlton et al., 2016</a> Image: real data.</p></div><div class="vignette monte"><img src="../images/en/force_6.webp" width="800" height="1104" alt="" loading="lazy"></div></article><article class="force"><div class="monte"><h3>Every number says where it comes from</h3><dl><div><dt class="flow">In Flow</dt><dd class="flow">No publication cited next to the numbers on the screens we surveyed.</dd></div><div><dt>Here</dt><dd>One page explains every term: its definition, its calculation, its source, and what is the app&#x27;s own choice.</dd></div><div><dt>Why it is useful</dt><dd>You can check it, and cite the right method in a report.</dd></div></dl><p class="preuve">An automated test rejects any term with neither a source nor a stated choice.</p></div><div class="vignette monte"><img src="../images/en/force_7.webp" width="800" height="352" alt="" loading="lazy"></div></article><article class="force"><div class="monte"><h3>No account, nothing sent</h3><dl><div><dt class="flow">In Flow</dt><dd class="flow">An account is required, even to see your own heart rate.</dd></div><div><dt>Here</dt><dd>Everything stays on the phone. A file only leaves when you share it.</dd></div><div><dt>Why it is useful</dt><dd>Your health data does not depend on an online service or a subscription.</dd></div></dl><p class="preuve">The release version does not even have permission to access the Internet.</p></div><div class="vignette monte"><img src="../images/en/force_8.webp" width="832" height="434" alt="" loading="lazy"></div></article></div></section>
+<section class="bloc"><div class="large deux"><div class="monte"><h2>What Flow does and we do not</h2><p>Keep Flow if you need any of these.</p><ul class="liste"><li>See your route on a map.</li><li>Sync a watch, sleep and daily activity.</li><li>Update the sensors. Keep Flow installed for that.</li><li>Send your sessions to other services automatically.</li><li>Follow a ready-made training programme.</li></ul></div>
+<div class="monte"><h2>Before you rely on it</h2><ul class="liste"><li>This is not a medical device. No number gives a health conclusion.</li><li>Tested on a single Android phone. The iPhone version has not been tested yet.</li><li>The estimated respiratory rate has not been validated with the H10.</li><li>Elevation comes from GPS: it is an order of magnitude.</li></ul></div></div></section>
+<section class="large sources" style="padding-bottom:48px"><h2 style="font-size:1.3rem">Sources</h2><ul><li><a href="https://doi.org/10.1016/s0735-1097(00)01054-8">Tanaka et al., 2001</a></li><li><a href="https://doi.org/10.1249/MSS.0b013e318213fefb">Garber et al., 2011</a></li><li><a href="https://doi.org/10.1007/s00420-020-01596-5">Stevens et al., 2021</a></li><li><a href="https://doi.org/10.1016/j.biopsycho.2026.109369">van de Ven et al., 2026</a></li><li><a href="https://doi.org/10.3389/fphys.2017.00301">Michael et al., 2017</a></li><li><a href="https://doi.org/10.1109/10.959330">Brennan et al., 2001</a></li><li><a href="https://doi.org/10.1123/ijspp.7.3.251">Daanen et al., 2012</a></li><li><a href="https://doi.org/10.1371/journal.pone.0205115">Krejčí et al., 2018</a></li><li><a href="https://doi.org/10.1371/journal.pone.0138921">Muñoz et al., 2015</a></li><li><a href="https://doi.org/10.1038/s41598-021-87867-8">Capdevila et al., 2021</a></li><li><a href="https://doi.org/10.2196/67110">Schweizer and Gilgen-Ammann, 2025</a></li><li><a href="https://doi.org/10.1016/s0140-6736(86)90837-8">Bland and Altman, 1986</a></li><li><a href="https://doi.org/10.1136/bjsports-2020-103148">Mühlen et al., 2021</a></li><li><a href="https://doi.org/10.1249/mss.0000000000000910">Vesterinen et al., 2016</a></li><li><a href="https://doi.org/10.1123/ijspp.2013-0455">Plews et al., 2014</a></li><li><a href="https://doi.org/10.1007/s00421-019-04142-5">Gilgen-Ammann et al., 2019</a></li><li><a href="https://support.polar.com/en/export-training-sessions-flow">Polar, session export</a></li><li><a href="https://support.polar.com/us-en/rr-data-export">Polar, RR export</a></li><li><a href="https://doi.org/10.2490/prm.20260045">Kurata et al., 2026</a></li><li><a href="https://doi.org/10.1111/cpf.12127">Vähä-Ypyä et al., 2015</a></li><li><a href="https://doi.org/10.30773/pi.2020.0168">Sheridan et al., 2020</a></li><li><a href="https://doi.org/10.1088/0967-3334/37/4/610">Charlton et al., 2016</a></li></ul></section>
+</main>
+<footer class="pied"><div class="large">A personal project by gotflo. Not affiliated with Polar Electro.</div></footer>
+<script>
+const racine = document.documentElement;
+racine.classList.add('js');
+
+const fixe = document.querySelector('.fixe');
+const barre = fixe.querySelector('.barre');
+const vues = new Map([...fixe.querySelectorAll('img')].map((i) => [i.dataset.nom, i]));
+const etapes = [...document.querySelectorAll('.etape')];
+
+function montrer(etape) {
+  for (const e of etapes) e.classList.toggle('vue', e === etape);
+  const { nom, haut } = etape.dataset;
+  for (const [n, i] of vues) i.classList.toggle('vue', n === nom);
+  barre.classList.toggle('claire', 'nuit' in etape.dataset);
+  fixe.style.setProperty('--descente', haut);
+}
+
+// L'étape choisie est la plus proche de la ligne de lecture. Sur un petit écran,
+// le téléphone occupe le haut : la ligne descend d'autant.
+function suivre() {
+  const etroit = matchMedia('(max-width: 860px)').matches;
+  const ligne = innerHeight * (etroit ? 0.74 : 0.5);
+  let choix = etapes[0], ecart = Infinity;
+  for (const e of etapes) {
+    const r = e.getBoundingClientRect();
+    const d = Math.abs(r.top + r.height / 2 - ligne);
+    if (d < ecart) [choix, ecart] = [e, d];
+  }
+  if (!choix.classList.contains('vue')) montrer(choix);
+}
+
+for (const quand of ['scroll', 'scrollend', 'resize']) addEventListener(quand, suivre, { passive: true });
+suivre();
+
+const arrivees = new IntersectionObserver((lot) => {
+  for (const x of lot) {
+    if (!x.isIntersecting) continue;
+    x.target.classList.add('vue');
+    arrivees.unobserve(x.target);
+  }
+}, { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.monte').forEach((e) => arrivees.observe(e));
+</script>
+</body>
+</html>
